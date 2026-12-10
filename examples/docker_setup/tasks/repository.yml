@@ -1,0 +1,22 @@
+---
+- name: Создать каталог для хранения ключей репозиториев
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: '0755'
+- name: Скачать и добавить официальный GPG-ключ Docker
+  ansible.builtin.get_url:
+    url: https://download.docker.com/linux/ubuntu/gpg    
+    dest: /etc/apt/keyrings/docker.asc
+    mode: '0644'
+    force: no
+- name: Добавить официальный APT-репозиторий Docker
+  ansible.builtin.deb822_repository:
+    name: docker
+    types: deb
+    uris: https://download.docker.com/linux/ubuntu
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: stable
+    architectures: amd64
+    signed_by: /etc/apt/keyrings/docker.asc
+    state: present

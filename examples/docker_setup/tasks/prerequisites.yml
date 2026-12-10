@@ -1,0 +1,10 @@
+---
+- name: Установить базовые пакеты для работы с HTTPS-репозиториями
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - gnupg
+      - apt-transport-https
+    state: present
+    update_cache: yes

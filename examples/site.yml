@@ -1,0 +1,14 @@
+---
+- name: Подготовка инфраструктурных серверов под запуск Docker
+  hosts: app_servers
+  become: yes
+  vars:
+    # Переопределяем список пользователей для добавления в группу docker
+    docker_users:
+      - deploy
+      - alex
+    # Увеличиваем допустимый размер логов для боевого окружения
+    docker_log_max_size: "50m"
+    docker_log_max_file: "5"
+  roles:
+    - role: docker_setup

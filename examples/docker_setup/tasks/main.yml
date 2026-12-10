@@ -1,0 +1,15 @@
+---
+- name: Проверка совместимости операционной системы
+  ansible.builtin.include_tasks: precheck.yml
+- name: Удаление устаревших версий Docker
+  ansible.builtin.include_tasks: remove_old.yml
+- name: Установка системных зависимостей
+  ansible.builtin.include_tasks: prerequisites.yml
+- name: Настройка GPG-ключа и репозитория Docker
+  ansible.builtin.include_tasks: repository.yml
+- name: Установка пакетов Docker Engine
+  ansible.builtin.include_tasks: install.yml
+- name: Настройка файла конфигурации daemon.json
+  ansible.builtin.include_tasks: configure.yml
+- name: Настройка службы и прав доступа пользователей
+  ansible.builtin.include_tasks: service.yml

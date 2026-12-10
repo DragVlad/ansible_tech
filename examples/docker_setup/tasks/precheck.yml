@@ -1,0 +1,7 @@
+---
+- name: Проверить, что ОС принадлежит семейству Debian
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['os_family'] == 'Debian'
+    fail_msg: "Эта роль поддерживается только на Debian/Ubuntu систем!"
+    success_msg: "Операционная система валидна."

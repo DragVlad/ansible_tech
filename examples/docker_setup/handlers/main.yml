@@ -1,0 +1,5 @@
+---
+- name: Перезапустить службу Docker
+  ansible.builtin.service:
+    name: docker
+    state: restarted

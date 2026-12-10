@@ -1,0 +1,14 @@
+---
+- name: Создать каталог конфигурации Docker
+  ansible.builtin.file:
+    path: /etc/docker
+    state: directory
+    mode: '0755'
+- name: Применить конфигурационный файл daemon.json из шаблона
+  ansible.builtin.template:
+    src: daemon.json.j2
+    dest: /etc/docker/daemon.json
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Перезапустить службу Docker

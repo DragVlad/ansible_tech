@@ -1,0 +1,10 @@
+---
+- name: Удалить старые варианты Docker-пакетов
+  ansible.builtin.apt:
+    name:
+      - docker
+      - docker-engine      
+      - docker.io      
+      - containerd      
+      - runc    
+    state: absent

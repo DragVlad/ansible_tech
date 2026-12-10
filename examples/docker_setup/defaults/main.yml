@@ -1,0 +1,12 @@
+---
+# Список пользователей, которых необходимо добавить в группу docker
+docker_users: []
+# Параметры логирования контейнеров в daemon.json
+docker_log_driver: "json-file"
+docker_log_max_size: "10m"
+docker_log_max_file: "3"
+# Желаемое состояние службы docker
+docker_service_state: started
+docker_service_enabled: yes
+# Дополнительные опции daemon.json
+docker_cgroup_driver: "systemd"
